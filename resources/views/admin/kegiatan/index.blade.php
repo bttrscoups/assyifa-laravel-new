@@ -22,7 +22,7 @@
             <thead>
               <tr>
                 <th class="c" style="width:44px">No</th>
-                <th>Nama Kegiatannnnnn</th>
+                <th>Nama Kegiatan</th>
                 <th>Tanggal Kegiatan</th>
                 <th class="c">Foto</th>
                 <th class="c">Aksi</th>
