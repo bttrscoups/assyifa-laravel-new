@@ -8,7 +8,7 @@
     <div class="col-main">
       <section class="panel">
         <div class="panel-head">
-          <h2>Data Kegiatan</h2>
+          <h2>Data Kegiatan sekolah</h2>
           <button type="button" class="btn" data-modal-open="form">+ Tambah Data</button>
         </div>
 
