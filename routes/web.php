@@ -1,0 +1,51 @@
+<?php
+
+use App\Http\Controllers\Admin\FasilitasController;
+use App\Http\Controllers\Admin\KegiatanController;
+use App\Http\Controllers\Admin\KontakController;
+use App\Http\Controllers\Admin\PengajarController;
+use App\Http\Controllers\Admin\ProfilController;
+use App\Http\Controllers\Admin\ProgramController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\SiteController;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+Route::get('/', [SiteController::class, 'home'])->name('home');
+Route::get('/fasilitas', [SiteController::class, 'fasilitas'])->name('fasilitas');
+Route::get('/galeri', [SiteController::class, 'galeri'])->name('galeri');
+Route::get('/galeri/{kegiatan}', [SiteController::class, 'kegiatan'])->whereNumber('kegiatan')->name('galeri.show');
+
+// Cadangan bila symlink public/storage belum dibuat (php artisan storage:link):
+// foto unggahan admin tetap tampil. Jika symlink ada, web server melayani file langsung dan route ini tidak terpakai.
+Route::get('/storage/{path}', function (string $path) {
+    abort_if(str_contains($path, '..') || str_starts_with(basename($path), '.'), 404);
+    abort_unless(Storage::disk('public')->exists($path), 404);
+
+    return Storage::disk('public')->response($path);
+})->where('path', '.*')->name('storage.fallback');
+
+// Login (hanya untuk yang belum login)
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'show'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
+});
+
+// Logout
+Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
+
+// Area Admin: harus login (include Login) dan role admin
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::redirect('/', '/admin/kegiatan');
+
+    // Halaman pengelolaan (tambah / ubah / hapus dalam satu halaman: tabel di kiri, form di kanan)
+    Route::resource('profil', ProfilController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('fasilitas', FasilitasController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('program', ProgramController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('pengajar', PengajarController::class)->only(['store', 'update', 'destroy']);
+    Route::resource('kegiatan', KegiatanController::class)->only(['index', 'store', 'update', 'destroy']);
+
+    // Kontak & lokasi: hanya bisa diubah (tidak ditambah / dihapus)
+    Route::get('kontak', [KontakController::class, 'index'])->name('kontak.index');
+    Route::put('kontak/{id}', [KontakController::class, 'update'])->name('kontak.update');
+});
