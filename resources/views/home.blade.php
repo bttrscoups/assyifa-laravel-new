@@ -200,7 +200,7 @@
     <div class="container">
       <div class="head center reveal">
         <span class="eyebrow">Keluarga AS-SYIFA</span>
-        <h2>Kenalan dengan guru-guru hebat kami! 🌈</h2>
+        <h2>Kenalan dengan guru-guru hebat kami! </h2>
         <p class="section-intro">Guru yang mendampingi anak belajar, bermain, dan tumbuh dengan penuh perhatian.</p>
       </div>
       <div class="teacher-grid">
