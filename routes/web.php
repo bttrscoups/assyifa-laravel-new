@@ -35,8 +35,11 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 
 // Area Admin: harus login (include Login) dan role admin
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin', 'admin.sesi'])->prefix('admin')->name('admin.')->group(function () {
     Route::redirect('/', '/admin/kegiatan');
+
+    // Penanda sesi masih aktif (dipanggil admin.js tiap menit selama halaman admin terbuka)
+    Route::get('ping', fn () => response()->noContent())->name('ping');
 
     // Halaman pengelolaan (tambah / ubah / hapus dalam satu halaman: tabel di kiri, form di kanan)
     Route::resource('profil', ProfilController::class)->only(['index', 'store', 'update', 'destroy']);

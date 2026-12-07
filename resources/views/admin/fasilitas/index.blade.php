@@ -32,7 +32,7 @@
                     @if ($item->fotoUrl())
                       <img class="thumb foto-46" src="{{ $item->fotoUrl() }}" alt="{{ $item->nama_fasilitas }}">
                     @else
-                      <div class="foto-46 foto-kosong">Belum ada foto</div>
+                      <span class="thumb-empty">-</span>
                     @endif
                   </td>
                   <td>

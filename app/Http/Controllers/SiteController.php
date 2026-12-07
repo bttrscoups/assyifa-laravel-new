@@ -15,7 +15,23 @@ class SiteController extends Controller
 {
     public function home(): View
     {
+        // Foto dekorasi beranda (slider & bagian profil) diambil dari foto yang diunggah admin
+        // di Fasilitas dan Galeri Kegiatan. Bila belum ada, dipakai foto bawaan website.
+        $fotoFasilitas = Fasilitas::orderBy('id_fasilitas')->get()->map->fotoUrl()->filter()->values();
+        $fotoKegiatan = Kegiatan::query()->orderByDesc('tanggal')->orderByDesc('id')->get()->map->fotoUrl()->filter()->values();
+        $bawaan = fn (string $file) => asset('assets/'.$file);
+
+        $fotoBeranda = [
+            'slide1' => $fotoFasilitas->get(0) ?? $bawaan('foto-3.jpg'),
+            'slide2' => $fotoKegiatan->get(0) ?? $bawaan('foto-6.jpg'),
+            'slide3' => $fotoKegiatan->get(1) ?? $fotoFasilitas->get(1) ?? $bawaan('foto-4.jpg'),
+            'slide4' => $fotoKegiatan->get(2) ?? $bawaan('foto-1.jpg'),
+            'profil1' => $fotoFasilitas->get(1) ?? $bawaan('foto-4.jpg'),
+            'profil2' => $fotoKegiatan->get(0) ?? $bawaan('foto-6.jpg'),
+        ];
+
         return view('home', [
+            'fotoBeranda' => $fotoBeranda,
             'profil' => ProfilSekolah::aktif(),
             'kelas' => ProgramSekolah::orderBy('id_program')->get()->filter(fn ($p) => filled($p->usia) || filled($p->deskripsi))->values(),
             'metode' => ProgramSekolah::orderBy('id_program')->get()->filter(fn ($p) => filled($p->metode_pembelajaran))->values(),

@@ -34,7 +34,7 @@
           @error('password') <div class="err">{{ $message }}</div> @enderror
         </div>
         <div class="field">
-          <label class="check"><input type="checkbox" name="remember" value="1"> Ingat saya</label>
+          <label class="check"><input type="checkbox" name="remember" value="1" @checked(old('remember'))> Ingat saya </label>
         </div>
         <button type="submit" class="btn">Masuk</button>
       </form>

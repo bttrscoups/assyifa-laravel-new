@@ -923,3 +923,17 @@ a.pager-btn:hover{background:var(--maroon);color:#fff}
   .brand img{height:38px}
   .menu .btn-login{padding:9px 13px}
 }
+
+/* Metode pembelajaran: foto dari admin tampil di kartu (menggantikan ikon emoji) */
+.mini .mini-photo{display:block;width:100%;height:220px;object-fit:cover;object-position:center top;border-radius:14px;margin-bottom:14px;background:#fff0c9}
+@media (max-width:560px){.mini .mini-photo{height:150px;border-radius:10px;margin-bottom:8px}}
+
+
+/* ===== Kartu selalu rata tengah =====
+   Kelas, Metode Pembelajaran, dan Guru: bila jumlah kartu tidak memenuhi satu baris,
+   kartu sisanya otomatis berada di tengah. Tambah data = kartu baru bergeser ke samping. */
+.cards.three,.cards.six,.teacher-grid{--kolom:3;--jarak:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--jarak)}
+.teacher-grid{--kolom:5;--jarak:16px}
+.cards.three>*,.cards.six>*,.teacher-grid>*{flex:0 0 calc((100% - (var(--kolom) - 1) * var(--jarak)) / var(--kolom));min-width:0}
+@media(max-width:900px){.cards.six{--kolom:2}.teacher-grid{--kolom:3;--jarak:12px}}
+@media(max-width:600px){.cards.three,.cards.six,.teacher-grid{--kolom:2;--jarak:10px}}

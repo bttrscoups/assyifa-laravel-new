@@ -34,7 +34,13 @@ return [
 
     'lifetime' => (int) env('SESSION_LIFETIME', 120),
 
-    'expire_on_close' => env('SESSION_EXPIRE_ON_CLOSE', false),
+    'expire_on_close' => env('SESSION_EXPIRE_ON_CLOSE', true),
+
+    // Admin otomatis keluar bila tidak ada aktivitas (browser/tab ditutup) lebih dari sekian menit.
+    'admin_idle_menit' => (int) env('ADMIN_IDLE_MENIT', 3),
+
+    // "Ingat saya" dicentang: admin tetap login walau browser ditutup, paling lama sekian hari.
+    'admin_ingat_hari' => (int) env('ADMIN_INGAT_HARI', 7),
 
     /*
     |--------------------------------------------------------------------------

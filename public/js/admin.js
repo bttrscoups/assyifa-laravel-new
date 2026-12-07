@@ -101,6 +101,18 @@
   var sidebar = document.getElementById('sidebar');
   if (burger && sidebar) burger.addEventListener('click', function () { sidebar.classList.toggle('open'); });
 
+  // Sesi admin: kirim tanda aktif tiap menit selama halaman admin terbuka.
+  // Bila browser ditutup, tanda berhenti dan saat dibuka lagi admin wajib login ulang.
+  var cekSesi = function () {
+    fetch('/admin/ping', { credentials: 'same-origin', redirect: 'manual', headers: { 'Accept': 'application/json' } })
+      .then(function (res) {
+        if (res.status === 401 || res.type === 'opaqueredirect') window.location.href = '/login';
+      })
+      .catch(function () {});
+  };
+  setInterval(cekSesi, 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) cekSesi(); });
+
   // notifikasi hilang sendiri
   var flash = document.querySelector('.alert-success');
   if (flash) setTimeout(function () { flash.style.display = 'none'; }, 5000);

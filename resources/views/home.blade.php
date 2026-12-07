@@ -10,7 +10,7 @@
       <div class="sh-track" id="shTrack">
 
         <article class="sh-slide is-active" aria-roledescription="slide" aria-label="1 dari 4">
-          <img src="{{ asset('assets/foto-3.jpg') }}" alt="Gerbang depan PAUD/TK AS-SYIFA dengan perosotan warna-warni" draggable="false">
+          <img src="{{ $fotoBeranda['slide1'] }}" alt="Gerbang depan PAUD/TK AS-SYIFA dengan perosotan warna-warni" draggable="false">
           <div class="sh-content">
             <div class="sh-copy">
               <p class="sh-kicker">Selamat datang di</p>
@@ -22,7 +22,7 @@
         </article>
 
         <article class="sh-slide" aria-roledescription="slide" aria-label="2 dari 4">
-          <img src="{{ asset('assets/foto-6.jpg') }}" alt="Pengelola dan tenaga pendidik As-Syifa" draggable="false" loading="lazy">
+          <img src="{{ $fotoBeranda['slide2'] }}" alt="Pengelola dan tenaga pendidik As-Syifa" draggable="false" loading="lazy">
           <div class="sh-content">
             <div class="sh-copy">
               <p class="sh-kicker">5 pendidik S-1 untuk 46 anak</p>
@@ -34,7 +34,7 @@
         </article>
 
         <article class="sh-slide" aria-roledescription="slide" aria-label="3 dari 4">
-          <img src="{{ asset('assets/foto-4.jpg') }}" alt="Area bermain ayunan dan komedi putar" draggable="false" loading="lazy">
+          <img src="{{ $fotoBeranda['slide3'] }}" alt="Area bermain ayunan dan komedi putar" draggable="false" loading="lazy">
           <div class="sh-content">
             <div class="sh-copy">
               <p class="sh-kicker">Cara belajar kami</p>
@@ -46,7 +46,7 @@
         </article>
 
         <article class="sh-slide" aria-roledescription="slide" aria-label="4 dari 4">
-          <img src="{{ asset('assets/foto-1.jpg') }}" alt="Papan nama Sekolah As-Syifa Kramat Jati" draggable="false" loading="lazy">
+          <img src="{{ $fotoBeranda['slide4'] }}" alt="Papan nama Sekolah As-Syifa Kramat Jati" draggable="false" loading="lazy">
           <div class="sh-content">
             <div class="sh-copy">
               <p class="sh-kicker">Sejak 2009</p>
@@ -81,12 +81,12 @@
         @endforeach
       </div>
       <div class="reveal profile-photos">
-        <img src="{{ asset('assets/foto-4.jpg') }}" alt="Area bermain ayunan dan komedi putar" class="p1">
-        <img src="{{ asset('assets/foto-6.jpg') }}" alt="Pengelola dan tenaga pendidik As-Syifa" class="p2">
+        <img src="{{ $fotoBeranda['profil1'] }}" alt="Foto PAUD/TK AS-SYIFA" class="p1">
+        <img src="{{ $fotoBeranda['profil2'] }}" alt="Kegiatan PAUD/TK AS-SYIFA" class="p2">
       </div>
     </div>
 
-    @if ($profil && filled($profil->sambutan_kepala_sekolah))
+    @if ($profil && (filled($profil->sambutan_kepala_sekolah) || $profil->fotoUrl()))
       <div class="container">
         <div class="sambutan reveal">
           @if ($profil->fotoUrl())
@@ -94,7 +94,9 @@
           @endif
           <div class="sambutan-body">
             <span class="eyebrow">Sambutan Kepala Sekolah</span>
-            <div class="sambutan-teks">{!! nl2br(e($profil->sambutan_kepala_sekolah)) !!}</div>
+            @if (filled($profil->sambutan_kepala_sekolah))
+              <div class="sambutan-teks">{!! nl2br(e($profil->sambutan_kepala_sekolah)) !!}</div>
+            @endif
             <p class="sambutan-nama"><strong>{{ $profil->nama_kepala_sekolah }}</strong><small>Kepala Sekolah</small></p>
           </div>
         </div>
@@ -137,7 +139,7 @@
       </div>
       <div class="cards six">
         @foreach ($metode as $m)
-          <div class="mini reveal"><i>{{ ['📚', '🏫', '🌱', '💻', '🎈', '🤝'][$loop->index % 6] }}</i><h4>{{ $m->nama_program }}</h4><p>{!! nl2br(e($m->metode_pembelajaran)) !!}</p></div>
+          <div class="mini reveal">@if ($m->fotoUrl())<img class="mini-photo" src="{{ $m->fotoUrl() }}" alt="{{ $m->nama_program }}" loading="lazy">@endif<h4>{{ $m->nama_program }}</h4><p>{!! nl2br(e($m->metode_pembelajaran)) !!}</p></div>
         @endforeach
       </div>
     </div>

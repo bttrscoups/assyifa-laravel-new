@@ -27,7 +27,13 @@ class LoginController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        // "Ingat saya": admin tetap login walau browser ditutup, dibatasi beberapa hari (config session.admin_ingat_hari).
+        // Tanpa centang: begitu browser ditutup admin wajib login ulang.
+        $ingat = $request->boolean('remember');
+        $menitIngat = 60 * 24 * (int) config('session.admin_ingat_hari', 7);
+        Auth::guard()->setRememberDuration($menitIngat);
+
+        if (Auth::attempt($credentials, $ingat)) {
             if (! $request->user()->isAdmin()) {
                 Auth::logout();
                 $request->session()->invalidate();
@@ -37,9 +43,16 @@ class LoginController extends Controller
             }
 
             $request->session()->regenerate();
+            $request->session()->put(\App\Http\Middleware\AdminSesiAktif::KUNCI, now()->timestamp);
+
+            // Batas "Ingat saya" disimpan di cookie terenkripsi dan dicek di server (AdminSesiAktif).
+            $cookieIngat = $ingat
+                ? cookie(\App\Http\Middleware\AdminSesiAktif::COOKIE_INGAT, (string) now()->addMinutes($menitIngat)->timestamp, $menitIngat)
+                : cookie()->forget(\App\Http\Middleware\AdminSesiAktif::COOKIE_INGAT);
 
             return redirect()->intended(route('admin.kegiatan.index'))
-                ->with('success', 'Selamat datang, '.$request->user()->name.'!');
+                ->with('success', 'Selamat datang, '.$request->user()->name.'!')
+                ->withCookie($cookieIngat);
         }
 
         return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
@@ -52,6 +65,7 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('success', 'Anda berhasil logout.');
+        return redirect()->route('login')->with('success', 'Anda berhasil logout.')
+            ->withCookie(cookie()->forget(\App\Http\Middleware\AdminSesiAktif::COOKIE_INGAT));
     }
 }

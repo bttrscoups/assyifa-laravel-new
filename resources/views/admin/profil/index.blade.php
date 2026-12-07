@@ -13,14 +13,11 @@
         </div>
         @forelse ($data as $item)
           <article @class(['profil-card', 'is-editing' => $edit?->id_profil === $item->id_profil])>
-            <div class="profil-foto">
-              @if ($item->fotoUrl())
+            @if ($item->fotoUrl())
+              <div class="profil-foto">
                 <img class="foto-46" src="{{ $item->fotoUrl() }}" alt="{{ $item->nama_kepala_sekolah }}">
-              @else
-                <div class="foto-46 foto-kosong">Belum ada foto</div>
-              @endif
-              <span class="profil-no">Data ke-{{ $loop->iteration }}</span>
-            </div>
+              </div>
+            @endif
 
             <div class="profil-isi">
               <div class="profil-top">
@@ -39,21 +36,62 @@
                 </div>
               </div>
 
-              <div class="profil-grid">
-                @foreach ([
-                  'deskripsi' => 'Deskripsi profil',
-                  'sambutan_kepala_sekolah' => 'Sambutan',
-                  'sejarah' => 'Sejarah',
-                  'visi' => 'Visi',
-                  'misi' => 'Misi',
-                  'tujuan' => 'Tujuan',
-                ] as $kolom => $judul)
-                  <div class="profil-blok">
-                    <div class="profil-label">{{ $judul }}</div>
-                    <div class="profil-teks">{{ filled($item->$kolom) ? $item->$kolom : '-' }}</div>
-                  </div>
+              <dl class="profil-list">
+                @php($P = \App\Models\ProfilSekolah::class)
+
+                <dt>Deskripsi profil</dt>
+                <dd>
+                  @forelse ($P::paragraf($item->deskripsi) as $par)
+                    <p>{{ $par }}</p>
+                  @empty
+                    <span class="kosong">Belum diisi</span>
+                  @endforelse
+                </dd>
+
+                <dt>Sambutan</dt>
+                <dd>
+                  @forelse ($P::paragraf($item->sambutan_kepala_sekolah) as $par)
+                    <p>{{ $par }}</p>
+                  @empty
+                    <span class="kosong">Belum diisi</span>
+                  @endforelse
+                </dd>
+
+                <dt>Sejarah</dt>
+                <dd>
+                  @forelse ($P::linimasa($item->sejarah) as $tahap)
+                    <div class="tahap">
+                      @if ($tahap['judul'])<span class="tahun">{{ $tahap['judul'] }}</span>@endif
+                      <span>{{ $tahap['isi'] }}</span>
+                    </div>
+                  @empty
+                    <span class="kosong">Belum diisi</span>
+                  @endforelse
+                </dd>
+
+                <dt>Visi</dt>
+                <dd>
+                  @forelse ($P::paragraf($item->visi) as $par)
+                    <p class="visi">{{ $par }}</p>
+                  @empty
+                    <span class="kosong">Belum diisi</span>
+                  @endforelse
+                </dd>
+
+                @foreach (['misi' => 'Misi', 'tujuan' => 'Tujuan'] as $kolom => $judul)
+                  <dt>{{ $judul }}</dt>
+                  <dd>
+                    @php($butir = $P::daftar($item->$kolom))
+                    @if ($butir)
+                      <ol>
+                        @foreach ($butir as $b)<li>{{ $b }}</li>@endforeach
+                      </ol>
+                    @else
+                      <span class="kosong">Belum diisi</span>
+                    @endif
+                  </dd>
                 @endforeach
-              </div>
+              </dl>
             </div>
           </article>
         @empty
