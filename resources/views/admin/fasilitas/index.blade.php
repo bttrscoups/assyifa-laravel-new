@@ -27,12 +27,12 @@
                 <tr @class(['is-editing' => $edit?->id_fasilitas === $item->id_fasilitas])>
                   <td class="c">{{ $loop->iteration }}</td>
                   <td>{{ $item->nama_fasilitas }}</td>
-                  <td><div class="cell-clip">{{ $item->deskripsi ?: '-' }}</div></td>
+                  <td><div class="cell-text">{{ $item->deskripsi ?: '-' }}</div></td>
                   <td class="c">
                     @if ($item->fotoUrl())
-                      <img class="thumb" src="{{ $item->fotoUrl() }}" alt="{{ $item->nama_fasilitas }}">
+                      <img class="thumb foto-46" src="{{ $item->fotoUrl() }}" alt="{{ $item->nama_fasilitas }}">
                     @else
-                      <span class="thumb-empty">-</span>
+                      <div class="foto-46 foto-kosong">Belum ada foto</div>
                     @endif
                   </td>
                   <td>

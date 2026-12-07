@@ -28,12 +28,12 @@
                 <tr @class(['is-editing' => $editProgram?->id_program === $item->id_program])>
                   <td class="c">{{ $loop->iteration }}</td>
                   <td>{{ $item->nama_program }}</td>
-                  <td><div class="cell-clip">{{ $item->metode_pembelajaran ?: '-' }}</div></td>
+                  <td><div class="cell-text">{{ $item->metode_pembelajaran ?: '-' }}</div></td>
                   <td class="c">
                     @if ($item->fotoUrl())
-                      <img class="thumb" src="{{ $item->fotoUrl() }}" alt="{{ $item->nama_program }}">
+                      <img class="thumb foto-46" src="{{ $item->fotoUrl() }}" alt="{{ $item->nama_program }}">
                     @else
-                      <span class="thumb-empty">-</span>
+                      <div class="foto-46 foto-kosong">Belum ada foto</div>
                     @endif
                   </td>
                   <td>
@@ -80,9 +80,9 @@
                   <td>{{ $item->kelompok }}, {{ strtolower($item->jabatan) }}</td>
                   <td class="c">
                     @if ($item->fotoUrl())
-                      <img class="thumb" src="{{ $item->fotoUrl() }}" alt="{{ $item->nama_pengajar }}">
+                      <img class="thumb foto-46" src="{{ $item->fotoUrl() }}" alt="{{ $item->nama_pengajar }}">
                     @else
-                      <span class="thumb-empty">-</span>
+                      <div class="foto-46 foto-kosong">Belum ada foto</div>
                     @endif
                   </td>
                   <td>

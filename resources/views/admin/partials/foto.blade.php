@@ -4,7 +4,7 @@
 <div class="field">
   <label for="{{ $fid }}">{{ $label ?? 'Foto' }}</label>
   @if ($ada)
-    <img class="preview" src="{{ $item->fotoUrl() }}" alt="Foto saat ini">
+    <img class="preview foto-46" src="{{ $item->fotoUrl() }}" alt="Foto saat ini">
   @endif
   <div class="file-pick">
     <label class="pick" for="{{ $fid }}">Pilih Foto</label>

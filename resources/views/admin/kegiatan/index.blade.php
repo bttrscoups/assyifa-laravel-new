@@ -23,6 +23,7 @@
               <tr>
                 <th class="c" style="width:44px">No</th>
                 <th>Nama Kegiatan</th>
+                <th>Deskripsi</th>
                 <th>Tanggal Kegiatan</th>
                 <th class="c">Foto</th>
                 <th class="c">Aksi</th>
@@ -33,12 +34,13 @@
                 <tr @class(['is-editing' => $edit?->id === $item->id])>
                   <td class="c">{{ $kegiatan->firstItem() + $loop->index }}</td>
                   <td>{{ $item->judul }}@if ($item->lokasi)<span class="sub">{{ $item->lokasi }}</span>@endif</td>
+                  <td><div class="cell-text">{{ $item->deskripsi ?: '-' }}</div></td>
                   <td>{{ $item->tanggal->translatedFormat('d F Y') }}</td>
                   <td class="c">
                     @if ($item->fotoUrl())
-                      <img class="thumb" src="{{ $item->fotoUrl() }}" alt="{{ $item->judul }}">
+                      <img class="thumb foto-46" src="{{ $item->fotoUrl() }}" alt="{{ $item->judul }}">
                     @else
-                      <span class="thumb-empty">-</span>
+                      <div class="foto-46 foto-kosong">Belum ada foto</div>
                     @endif
                   </td>
                   <td>
@@ -53,7 +55,7 @@
                   </td>
                 </tr>
               @empty
-                <tr><td colspan="5" class="empty">Belum ada data kegiatan.</td></tr>
+                <tr><td colspan="6" class="empty">Belum ada data kegiatan.</td></tr>
               @endforelse
             </tbody>
           </table>

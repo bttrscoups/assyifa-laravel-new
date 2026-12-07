@@ -11,41 +11,54 @@
           <h2>Data Profil Sekolah</h2>
           <button type="button" class="btn" data-modal-open="form">+ Tambah Data</button>
         </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th class="c" style="width:44px">No</th>
-                <th>Nama Kepala Sekolah</th>
-                <th>Sambutan</th>
-                <th>Diperbarui</th>
-                <th class="c">Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              @forelse ($data as $item)
-                <tr @class(['is-editing' => $edit?->id_profil === $item->id_profil])>
-                  <td class="c">{{ $loop->iteration }}</td>
-                  <td>{{ $item->nama_kepala_sekolah }}</td>
-                  <td><div class="cell-clip">{{ $item->sambutan_kepala_sekolah ?: '-' }}</div></td>
-                  <td>{{ $item->diperbaruiIndo() }}</td>
-                  <td>
-                    <div class="actions">
-                      <a href="{{ route('admin.profil.index', ['ubah' => $item->id_profil]) }}" class="btn btn-blue btn-sm">Ubah</a>
-                      <form method="POST" action="{{ route('admin.profil.destroy', $item->id_profil) }}"
-                            data-confirm data-confirm-message="Apakah Anda yakin ingin menghapus data ini?">
-                        @csrf @method('DELETE')
-                        <button type="submit" class="btn btn-red btn-sm">Hapus</button>
-                      </form>
-                    </div>
-                  </td>
-                </tr>
-              @empty
-                <tr><td colspan="5" class="empty">Belum ada data profil sekolah.</td></tr>
-              @endforelse
-            </tbody>
-          </table>
-        </div>
+        @forelse ($data as $item)
+          <article @class(['profil-card', 'is-editing' => $edit?->id_profil === $item->id_profil])>
+            <div class="profil-foto">
+              @if ($item->fotoUrl())
+                <img class="foto-46" src="{{ $item->fotoUrl() }}" alt="{{ $item->nama_kepala_sekolah }}">
+              @else
+                <div class="foto-46 foto-kosong">Belum ada foto</div>
+              @endif
+              <span class="profil-no">Data ke-{{ $loop->iteration }}</span>
+            </div>
+
+            <div class="profil-isi">
+              <div class="profil-top">
+                <div>
+                  <div class="profil-label">Nama kepala sekolah</div>
+                  <h3>{{ $item->nama_kepala_sekolah ?: '-' }}</h3>
+                  <div class="profil-tgl">Diperbarui {{ $item->diperbaruiIndo() }}</div>
+                </div>
+                <div class="actions">
+                  <a href="{{ route('admin.profil.index', ['ubah' => $item->id_profil]) }}" class="btn btn-blue btn-sm">Ubah</a>
+                  <form method="POST" action="{{ route('admin.profil.destroy', $item->id_profil) }}"
+                        data-confirm data-confirm-message="Apakah Anda yakin ingin menghapus data ini?">
+                    @csrf @method('DELETE')
+                    <button type="submit" class="btn btn-red btn-sm">Hapus</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="profil-grid">
+                @foreach ([
+                  'deskripsi' => 'Deskripsi profil',
+                  'sambutan_kepala_sekolah' => 'Sambutan',
+                  'sejarah' => 'Sejarah',
+                  'visi' => 'Visi',
+                  'misi' => 'Misi',
+                  'tujuan' => 'Tujuan',
+                ] as $kolom => $judul)
+                  <div class="profil-blok">
+                    <div class="profil-label">{{ $judul }}</div>
+                    <div class="profil-teks">{{ filled($item->$kolom) ? $item->$kolom : '-' }}</div>
+                  </div>
+                @endforeach
+              </div>
+            </div>
+          </article>
+        @empty
+          <div class="empty">Belum ada data profil sekolah.</div>
+        @endforelse
       </section>
 
       @include('admin.partials.confirm')
