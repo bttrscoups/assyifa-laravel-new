@@ -15,19 +15,19 @@
             <div class="sh-copy">
               <p class="sh-kicker">Selamat datang di</p>
               <h1 class="sh-title">PAUD/TK AS-SYIFA</h1>
-              <p class="sh-text">Bermain, belajar, dan bertumbuh bersama. Kami mendampingi tahun-tahun pertama sekolah anak dengan rasa senang dan percaya diri. Dikenal sebagai <strong>"PAUD rasa TK"</strong>.</p>
+              <p class="sh-text"> <strong>"Membentuk Karakter Baik, Menumbuhkan Generasi Berakhlak"</strong>.</p>
+              <p class="sh-text"> PAUD/TK AS-SYIFA merupakan Lembaga pendidikan anak usia dini yang mengedepankan pembentukan karakter, pembiasaan perilaku positif, dan pendampingan tumbuh kembang anak.</p>
               <div class="sh-cta"><a href="#profil" class="sh-btn">Kenali Kami</a><a href="#kontak" class="sh-btn ghost">Lokasi &amp; Kontak</a></div>
             </div>
           </div>
         </article>
 
         <article class="sh-slide" aria-roledescription="slide" aria-label="2 dari 4">
-          <img src="{{ $fotoBeranda['slide2'] }}" alt="Pengelola dan tenaga pendidik As-Syifa" draggable="false" loading="lazy">
+          <img src="{{ $fotoBeranda['slide2'] }}" draggable="false" loading="lazy">
           <div class="sh-content">
             <div class="sh-copy">
-              <p class="sh-kicker">5 pendidik S-1 untuk 46 anak</p>
-              <h2 class="sh-title">Guru yang peduli</h2>
-              <p class="sh-text">Setiap anak diperhatikan dan dibimbing di kelas yang sesuai tahap usianya.</p>
+              <h2 class="sh-title">Belajar dengan Pendampingan Penuh Kasih</h2>
+              <p class="sh-text">Setiap anak mendapatkan perhatian dan bimbingan dalam proses belajar serta tumbuh kembang sesuai tahap usianya.</p>
               <div class="sh-cta"><a href="#guru" class="sh-btn">Kenalan dengan guru</a></div>
             </div>
           </div>
@@ -38,8 +38,9 @@
           <div class="sh-content">
             <div class="sh-copy">
               <p class="sh-kicker">Cara belajar kami</p>
-              <h2 class="sh-title">Bermain sambil belajar</h2>
-              <p class="sh-text">Pembelajaran tematik yang dekat dengan keseharian anak, tanpa moving class.</p>
+              <h2 class="sh-title">Bermain, Belajar, dan Berkembang</h2>
+              <p class="sh-text">Beragam kegiatan pembelajaran yang menyenangkan untuk mendukung kreativitas, kemandirian, dan perkembangan anak sesuai tahap usianya
+                tombol lihat program kami.</p>
               <div class="sh-cta"><a href="#metode" class="sh-btn">Lihat metode belajar</a></div>
             </div>
           </div>
@@ -50,7 +51,7 @@
           <div class="sh-content">
             <div class="sh-copy">
               <p class="sh-kicker">Sejak 2009</p>
-              <h2 class="sh-title">Hadir di Kramat Jati</h2>
+              <h2 class="sh-title">Mengenal AS-SYIFA Lebih Dekat</h2>
               <p class="sh-text">@if (filled($kontak?->alamat)){{ $kontak->alamat }}. @endif Yuk, kunjungi dan kenali lebih dekat.</p>
               <div class="sh-cta"><a href="#kontak" class="sh-btn">Lihat lokasi</a></div>
             </div>

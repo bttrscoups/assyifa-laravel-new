@@ -10,6 +10,34 @@ class ProfilSekolah extends AdminModel
 
     protected string $fotoKolom = 'foto_kepala_sekolah';
 
+    /** Foto slider di bagian paling atas beranda (kolom => keterangan). */
+    public const FOTO_SLIDER = [
+        'foto_slide_1' => 'Slide 1 – Selamat datang',
+        'foto_slide_2' => 'Slide 2 – Guru yang peduli',
+        'foto_slide_3' => 'Slide 3 – Bermain sambil belajar',
+        'foto_slide_4' => 'Slide 4 – Hadir di Kramat Jati',
+    ];
+
+    /** Dua foto di samping teks bagian "Profil Sekolah" di beranda. */
+    public const FOTO_PROFIL = [
+        'foto_profil_1' => 'Foto 1 (atas)',
+        'foto_profil_2' => 'Foto 2 (bawah)',
+    ];
+
+    /** Semua foto beranda yang dikelola dari menu Profil Sekolah. */
+    public const FOTO_BERANDA = self::FOTO_SLIDER + self::FOTO_PROFIL;
+
+    public function fotoBerandaUrl(string $kolom): ?string
+    {
+        $file = $this->{$kolom};
+
+        if (! $file) {
+            return null;
+        }
+
+        return str_starts_with($file, 'assets/') ? asset($file) : asset('storage/'.$file);
+    }
+
     /** Profil yang tampil di website: data yang terakhir diperbarui admin. */
     public static function aktif(): ?self
     {

@@ -186,3 +186,24 @@ body.modal-open{overflow:hidden}
 .profil-list .tahun{flex:0 0 96px;font-weight:600;color:var(--green)}
 .profil-list .kosong{color:var(--muted);font-style:italic}
 @media (max-width:700px){.profil-list{grid-template-columns:1fr}.profil-list dt{border-bottom:0;padding-bottom:2px}.profil-list dd{padding-top:0}.profil-list .tahap{flex-direction:column;gap:0}.profil-list .tahun{flex:none}}
+
+/* ===== Profil: kelola foto halaman beranda (4 slider + 2 foto profil) ===== */
+.modal{align-items:flex-start}
+.modal form .field-full{grid-column:1 / -1}
+.foto-beranda{border-top:1px solid var(--line);margin-top:8px;padding-top:16px}
+.foto-beranda-head h3{font-size:.95rem;font-weight:600;margin-bottom:2px}
+.foto-beranda-head .hint{margin:0 0 12px}
+.foto-beranda-grid{display:grid;gap:14px;align-items:start}
+.foto-beranda-grid.kolom-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.foto-beranda-grid.kolom-2{grid-template-columns:repeat(4,minmax(0,1fr))}
+.foto-beranda-item{margin:0;background:#f8f9fa;border:1px solid var(--line);border-radius:8px;padding:12px}
+.foto-beranda-item > label{margin-bottom:8px}
+.foto-beranda .preview-lebar{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--line);margin-bottom:10px}
+.foto-beranda .preview-lebar[hidden]{display:none}
+.hapus-foto{display:flex!important;align-items:center;gap:6px;font-weight:500!important;color:var(--danger);margin-top:8px;font-size:.78rem!important;cursor:pointer}
+.foto-beranda-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,200px));gap:12px}
+.foto-beranda-list figure{margin:0}
+.foto-beranda-list img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
+.foto-beranda-list figcaption{font-size:.74rem;color:var(--muted);margin-top:4px;text-align:left}
+@media (max-width:1100px){.foto-beranda-grid.kolom-4,.foto-beranda-grid.kolom-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.foto-beranda-grid.kolom-4,.foto-beranda-grid.kolom-2{grid-template-columns:1fr}}

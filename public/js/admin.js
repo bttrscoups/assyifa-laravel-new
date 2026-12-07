@@ -48,8 +48,20 @@
   document.querySelectorAll('.file-pick input[type=file]').forEach(function (input) {
     var label = input.closest('.file-pick').querySelector('.file-name');
     var awal = label.textContent;
+    // pratinjau kecil foto yang baru dipilih (dipakai di Foto Halaman Beranda)
+    var item = input.closest('.foto-beranda-item');
+    var pratinjau = item ? item.querySelector('.preview-lebar') : null;
+    var srcAwal = pratinjau ? pratinjau.getAttribute('src') : '';
     input.addEventListener('change', function () {
       label.textContent = input.files.length ? input.files[0].name : awal;
+      if (!pratinjau) return;
+      if (input.files.length) {
+        pratinjau.src = URL.createObjectURL(input.files[0]);
+        pratinjau.hidden = false;
+      } else {
+        pratinjau.src = srcAwal;
+        pratinjau.hidden = !srcAwal;
+      }
     });
   });
 

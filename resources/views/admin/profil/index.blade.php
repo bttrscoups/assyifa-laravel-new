@@ -37,7 +37,7 @@
               </div>
 
               <dl class="profil-list">
-                @php($P = \App\Models\ProfilSekolah::class)
+                @php $P = \App\Models\ProfilSekolah::class; @endphp
 
                 <dt>Deskripsi profil</dt>
                 <dd>
@@ -81,11 +81,32 @@
                 @foreach (['misi' => 'Misi', 'tujuan' => 'Tujuan'] as $kolom => $judul)
                   <dt>{{ $judul }}</dt>
                   <dd>
-                    @php($butir = $P::daftar($item->$kolom))
+                    @php $butir = $P::daftar($item->$kolom); @endphp
                     @if ($butir)
                       <ol>
                         @foreach ($butir as $b)<li>{{ $b }}</li>@endforeach
                       </ol>
+                    @else
+                      <span class="kosong">Belum diisi</span>
+                    @endif
+                  </dd>
+                @endforeach
+
+                @foreach (['Foto slider beranda' => \App\Models\ProfilSekolah::FOTO_SLIDER, 'Foto bagian profil' => \App\Models\ProfilSekolah::FOTO_PROFIL] as $namaGrup => $daftarFoto)
+                  <dt>{{ $namaGrup }}</dt>
+                  <dd>
+                    @php $adaFoto = collect($daftarFoto)->keys()->filter(fn ($k) => $item->$k); @endphp
+                    @if ($adaFoto->isNotEmpty())
+                      <div class="foto-beranda-list">
+                        @foreach ($daftarFoto as $kolom => $judul)
+                          @if ($item->fotoBerandaUrl($kolom))
+                            <figure>
+                              <img src="{{ $item->fotoBerandaUrl($kolom) }}" alt="{{ $judul }}">
+                              <figcaption>{{ $judul }}</figcaption>
+                            </figure>
+                          @endif
+                        @endforeach
+                      </div>
                     @else
                       <span class="kosong">Belum diisi</span>
                     @endif
@@ -153,6 +174,36 @@
           </div>
 
           @include('admin.partials.foto', ['name' => 'foto_kepala_sekolah', 'label' => 'Foto kepala sekolah', 'item' => $edit])
+
+          @foreach ([
+            ['judul' => 'Foto Slider Beranda', 'ket' => 'Foto besar yang bergeser di bagian paling atas beranda. Gunakan foto mendatar (landscape), maks. 4 MB.', 'foto' => \App\Models\ProfilSekolah::FOTO_SLIDER, 'kolom' => 4],
+            ['judul' => 'Foto Bagian Profil Sekolah', 'ket' => 'Dua foto di samping teks "Profil Sekolah" pada beranda. Maks. 4 MB.', 'foto' => \App\Models\ProfilSekolah::FOTO_PROFIL, 'kolom' => 2],
+          ] as $grup)
+            <div class="field-full foto-beranda">
+              <div class="foto-beranda-head">
+                <h3>{{ $grup['judul'] }}</h3>
+                <p class="hint">{{ $grup['ket'] }} Bila tidak diisi, beranda memakai foto otomatis.</p>
+              </div>
+              <div class="foto-beranda-grid kolom-{{ $grup['kolom'] }}">
+                @foreach ($grup['foto'] as $kolom => $judul)
+                  @php $url = $edit?->fotoBerandaUrl($kolom); @endphp
+                  <div class="field foto-beranda-item">
+                    <label for="{{ $kolom }}">{{ $judul }}</label>
+                    <img class="preview-lebar" src="{{ $url }}" alt="{{ $judul }}" @if (! $url) hidden @endif>
+                    <div class="file-pick">
+                      <label class="pick" for="{{ $kolom }}">Pilih Foto</label>
+                      <input type="file" id="{{ $kolom }}" name="{{ $kolom }}" accept="image/*">
+                      <span class="file-name">{{ $url ? 'Sudah ada foto' : 'Belum ada berkas' }}</span>
+                    </div>
+                    @if ($url)
+                      <label class="hapus-foto"><input type="checkbox" name="hapus_foto[]" value="{{ $kolom }}"> Hapus foto ini</label>
+                    @endif
+                    @error($kolom) <div class="err">{{ $message }}</div> @enderror
+                  </div>
+                @endforeach
+              </div>
+            </div>
+          @endforeach
 
           <div class="form-actions">
             <button type="submit" class="btn">Simpan</button>

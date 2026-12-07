@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ asset('css/admin-panel.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/admin-panel.css') }}?v={{ @filemtime(public_path('css/admin-panel.css')) }}">
 </head>
 <body class="admin-body">
   <div class="shell">
@@ -57,6 +57,6 @@
       </main>
     </div>
   </div>
-  <script src="{{ asset('js/admin.js') }}"></script>
+  <script src="{{ asset('js/admin.js') }}?v={{ @filemtime(public_path('js/admin.js')) }}"></script>
 </body>
 </html>

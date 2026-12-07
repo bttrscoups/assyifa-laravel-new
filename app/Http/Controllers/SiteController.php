@@ -15,24 +15,26 @@ class SiteController extends Controller
 {
     public function home(): View
     {
-        // Foto dekorasi beranda (slider & bagian profil) diambil dari foto yang diunggah admin
-        // di Fasilitas dan Galeri Kegiatan. Bila belum ada, dipakai foto bawaan website.
+        // Foto beranda (4 slider + 2 foto bagian profil): utamakan foto yang dipilih admin di menu Profil Sekolah.
+        // Bila kosong, pakai foto Fasilitas / Galeri Kegiatan, lalu foto bawaan website.
+        $profil = ProfilSekolah::aktif();
+        $dariProfil = fn (string $kolom) => $profil?->fotoBerandaUrl($kolom);
         $fotoFasilitas = Fasilitas::orderBy('id_fasilitas')->get()->map->fotoUrl()->filter()->values();
         $fotoKegiatan = Kegiatan::query()->orderByDesc('tanggal')->orderByDesc('id')->get()->map->fotoUrl()->filter()->values();
         $bawaan = fn (string $file) => asset('assets/'.$file);
 
         $fotoBeranda = [
-            'slide1' => $fotoFasilitas->get(0) ?? $bawaan('foto-3.jpg'),
-            'slide2' => $fotoKegiatan->get(0) ?? $bawaan('foto-6.jpg'),
-            'slide3' => $fotoKegiatan->get(1) ?? $fotoFasilitas->get(1) ?? $bawaan('foto-4.jpg'),
-            'slide4' => $fotoKegiatan->get(2) ?? $bawaan('foto-1.jpg'),
-            'profil1' => $fotoFasilitas->get(1) ?? $bawaan('foto-4.jpg'),
-            'profil2' => $fotoKegiatan->get(0) ?? $bawaan('foto-6.jpg'),
+            'slide1' => $dariProfil('foto_slide_1') ?? $fotoFasilitas->get(0) ?? $bawaan('foto-3.jpg'),
+            'slide2' => $dariProfil('foto_slide_2') ?? $fotoKegiatan->get(0) ?? $bawaan('foto-6.jpg'),
+            'slide3' => $dariProfil('foto_slide_3') ?? $fotoKegiatan->get(1) ?? $fotoFasilitas->get(1) ?? $bawaan('foto-4.jpg'),
+            'slide4' => $dariProfil('foto_slide_4') ?? $fotoKegiatan->get(2) ?? $bawaan('foto-1.jpg'),
+            'profil1' => $dariProfil('foto_profil_1') ?? $fotoFasilitas->get(1) ?? $bawaan('foto-4.jpg'),
+            'profil2' => $dariProfil('foto_profil_2') ?? $fotoKegiatan->get(0) ?? $bawaan('foto-6.jpg'),
         ];
 
         return view('home', [
             'fotoBeranda' => $fotoBeranda,
-            'profil' => ProfilSekolah::aktif(),
+            'profil' => $profil,
             'kelas' => ProgramSekolah::orderBy('id_program')->get()->filter(fn ($p) => filled($p->usia) || filled($p->deskripsi))->values(),
             'metode' => ProgramSekolah::orderBy('id_program')->get()->filter(fn ($p) => filled($p->metode_pembelajaran))->values(),
             'pengajar' => TenagaPengajar::orderBy('kelompok', 'desc')->orderBy('id_pengajar')->get(),
