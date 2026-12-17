@@ -38,7 +38,7 @@ class PengajarController extends CrudController
         return [
             'kelompok' => ['required', Rule::in(['Pre-kindy', 'Kindy'])],
             'nama_pengajar' => ['required', 'string', 'max:100'],
-            'jabatan' => ['required', Rule::in(['Guru kelas', 'Guru pendamping', 'Guru Mata Pelajaran'])],
+            'jabatan' => ['required', 'string', 'max:50'],
             'foto' => ['nullable', 'image', 'max:2048'],
         ];
     }
@@ -49,10 +49,11 @@ class PengajarController extends CrudController
             'kelompok.required' => 'Kelompok wajib dipilih.',
             'kelompok.in' => 'Kelompok harus Pre-kindy atau Kindy.',
             'nama_pengajar.required' => 'Nama pengajar wajib diisi.',
-            'jabatan.required' => 'Jabatan wajib dipilih.',
-            'jabatan.in' => 'Jabatan yang dipilih tidak valid.',
+            'jabatan.required' => 'Jabatan wajib diisi.',
+            'jabatan.max' => 'Jabatan maksimal 50 karakter.',
             'foto.image' => 'File harus berupa gambar.',
             'foto.max' => 'Ukuran foto maksimal 2 MB.',
+            'foto.uploaded' => 'Foto gagal diunggah karena ukurannya melebihi batas server.',
         ];
     }
 }

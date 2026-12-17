@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AkunController;
 use App\Http\Controllers\Admin\FasilitasController;
 use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\KontakController;
@@ -22,7 +23,8 @@ Route::get('/storage/{path}', function (string $path) {
     abort_if(str_contains($path, '..') || str_starts_with(basename($path), '.'), 404);
     abort_unless(Storage::disk('public')->exists($path), 404);
 
-    return Storage::disk('public')->response($path);
+    // Simpan di cache browser 7 hari (nama file unik, jadi foto baru tetap langsung tampil)
+    return Storage::disk('public')->response($path, null, ['Cache-Control' => 'public, max-age=604800']);
 })->where('path', '.*')->name('storage.fallback');
 
 // Login (hanya untuk yang belum login)
@@ -51,4 +53,8 @@ Route::middleware(['auth', 'admin', 'admin.sesi'])->prefix('admin')->name('admin
     // Kontak & lokasi: hanya bisa diubah (tidak ditambah / dihapus)
     Route::get('kontak', [KontakController::class, 'index'])->name('kontak.index');
     Route::put('kontak/{id}', [KontakController::class, 'update'])->name('kontak.update');
+
+    // Akun admin: ubah nama, email, dan password
+    Route::get('akun', [AkunController::class, 'edit'])->name('akun.edit');
+    Route::put('akun', [AkunController::class, 'update'])->name('akun.update');
 });

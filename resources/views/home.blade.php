@@ -4,7 +4,6 @@
 @section('description', 'Company profile PAUD/TK AS-SYIFA Kramat Jati, Jakarta Timur. PAUD rasa TK dengan pembelajaran tematik, biaya terjangkau, dan layanan inklusif sejak 2009.')
 
 @section('content')
-  <!-- HERO SLIDER (layar penuh, bisa digeser) -->
   <section class="sh" id="beranda" aria-roledescription="carousel" aria-label="Foto sekolah">
     <div class="sh-viewport" id="shViewport">
       <div class="sh-track" id="shTrack">
@@ -242,9 +241,6 @@
           @if (filled($kontak?->jam_operasional))
             <li><i>🕒</i><div><b>Jam Operasional</b>{{ $kontak->jam_operasional }}</div></li>
           @endif
-          @if ($waUrl)
-          <li class="contact-action whatsapp"><span class="whatsapp-logo" aria-label="Logo WhatsApp" role="img"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.87 3 3.04 8.78 3.04 15.9c0 2.28.6 4.5 1.74 6.46L3 29l6.83-1.78a13.1 13.1 0 0 0 6.2 1.57h.01c7.16 0 13-5.79 13-12.9A12.83 12.83 0 0 0 16.04 3Zm0 23.6h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-4.05 1.05 1.08-3.92-.26-.41a10.62 10.62 0 0 1-1.65-5.68c0-5.93 4.86-10.76 10.8-10.76 2.88 0 5.59 1.12 7.63 3.15a10.65 10.65 0 0 1 3.16 7.6c0 5.93-4.85 10.76-10.8 10.76Zm5.93-8.06c-.32-.16-1.9-.93-2.2-1.04-.3-.11-.51-.16-.73.16-.22.32-.84 1.04-1.03 1.25-.19.22-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.58-.95-.84-1.6-1.88-1.79-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.74-1-2.38-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.67s1.17 3.1 1.33 3.31c.16.22 2.3 3.5 5.57 4.9.78.34 1.39.54 1.87.69.79.25 1.5.21 2.06.13.63-.09 1.9-.77 2.17-1.52.27-.75.27-1.39.19-1.52-.08-.13-.3-.21-.62-.37Z"/></svg></span><div><b>WhatsApp</b><a href="{{ $waUrl }}" target="_blank" rel="noopener">Chat kami di WhatsApp ↗</a><small>+{{ $kontak->waNumber() }}</small></div></li>
-          @endif
           @if ($telUrl)
           <li class="contact-action"><i>📞</i><div><b>Telepon</b><a href="{{ $telUrl }}">{{ $kontak->telepon }} · Klik untuk menelepon</a></div></li>
           @endif
@@ -252,7 +248,7 @@
           <li class="contact-action email"><span class="brand-logo gmail-logo" role="img" aria-label="Logo Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3 6.5A2.5 2.5 0 0 1 5.5 4H7v16H5a2 2 0 0 1-2-2z"/><path fill="#34A853" d="M17 4h1.5A2.5 2.5 0 0 1 21 6.5V18a2 2 0 0 1-2 2h-2z"/><path fill="#EA4335" d="M3 6.5V6a2 2 0 0 1 3.2-1.6L12 9l5.8-4.6A2 2 0 0 1 21 6v.5l-9 7z"/><path fill="#C5221F" d="M3 6.5 12 13.5v-4.5L6.2 4.4A2 2 0 0 0 3 6z"/><path fill="#FBBC04" d="M21 6.5 12 13.5v-4.5l5.8-4.6A2 2 0 0 1 21 6z"/></svg></span><div><b>Email</b><a href="mailto:{{ $kontak->email }}?subject=Informasi%20PAUD%2FTK%20As-Syifa">Kirim email ↗</a><small>{{ $kontak->email }}</small></div></li>
           @endif
           @if ($igHandle)
-          <li class="contact-action instagram"><span class="brand-logo instagram-logo" role="img" aria-label="Logo Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFDC80"/><stop offset=".45" stop-color="#F77737"/><stop offset=".72" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGradient)"/><rect x="6.5" y="6.5" width="11" height="11" rx="3.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.4" cy="6.8" r="1.1" fill="#fff"/></svg></span><div><b>Instagram</b><a href="https://www.instagram.com/{{ $igHandle }}/" target="_blank" rel="noopener">Buka @{{ $igHandle }} ↗</a></div></li>
+          <li class="contact-action instagram"><span class="brand-logo instagram-logo" role="img" aria-label="Logo Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFDC80"/><stop offset=".45" stop-color="#F77737"/><stop offset=".72" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGradient)"/><rect x="6.5" y="6.5" width="11" height="11" rx="3.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.4" cy="6.8" r="1.1" fill="#fff"/></svg></span><div><b>Instagram</b><a href="https://www.instagram.com/{{ $igHandle }}/" target="_blank" rel="noopener">Buka  ↗</a></div></li>
           @endif
         </ul>
       </div>

@@ -207,3 +207,20 @@ body.modal-open{overflow:hidden}
 .foto-beranda-list figcaption{font-size:.74rem;color:var(--muted);margin-top:4px;text-align:left}
 @media (max-width:1100px){.foto-beranda-grid.kolom-4,.foto-beranda-grid.kolom-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.foto-beranda-grid.kolom-4,.foto-beranda-grid.kolom-2{grid-template-columns:1fr}}
+
+/* ===== Akun Saya: ubah email & password admin (lebar penuh, 2 kolom) ===== */
+.field input[type=password]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:.85rem;background:#fff}
+.field input[type=password]:focus{outline:2px solid rgba(31,122,99,.25);border-color:var(--green)}
+.akun-panel{max-width:none;width:100%}
+.akun-kolom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.akun-bagian{padding:4px 0 14px}
+.akun-kolom .akun-bagian + .akun-bagian{border-left:1px solid var(--line);padding-left:32px;margin-left:-16px}
+.akun-bagian h3{font-size:.9rem;font-weight:600;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.akun-bagian .hint{margin:0 0 10px}
+.akun-konfirmasi{background:#fff7e6;border:1px solid #f5deb0;border-radius:6px;padding:12px 14px;margin:8px 0 14px}
+.akun-konfirmasi .field{max-width:calc(50% - 16px);margin-bottom:0}
+.akun-konfirmasi .hint{margin:6px 0 0}
+.wajib{color:var(--danger)}
+.akun-form .form-actions{justify-content:flex-end}
+.akun-form .form-actions .btn{flex:0 0 220px}
+@media (max-width:900px){.akun-kolom{grid-template-columns:1fr}.akun-kolom .akun-bagian + .akun-bagian{border-left:0;padding-left:0;margin-left:0;border-top:1px solid var(--line);padding-top:14px}.akun-konfirmasi .field{max-width:none}.akun-form .form-actions .btn{flex:1}}

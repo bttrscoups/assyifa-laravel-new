@@ -77,7 +77,7 @@
                 <tr @class(['is-editing' => $editPengajar?->id_pengajar === $item->id_pengajar])>
                   <td class="c">{{ $loop->iteration }}</td>
                   <td>{{ $item->nama_pengajar }}</td>
-                  <td>{{ $item->kelompok }}, {{ strtolower($item->jabatan) }}</td>
+                  <td>{{ $item->kelompok }}, {{ $item->jabatan }}</td>
                   <td class="c">
                     @if ($item->fotoUrl())
                       <img class="thumb foto-46" src="{{ $item->fotoUrl() }}" alt="{{ $item->nama_pengajar }}">
@@ -182,11 +182,7 @@
           </div>
           <div class="field">
             <label for="jabatan">Jabatan</label>
-            <select id="jabatan" name="jabatan" required>
-              @foreach (['Guru kelas', 'Guru pendamping', 'Guru Mata Pelajaran'] as $j)
-                <option value="{{ $j }}" @selected(old('jabatan', $editPengajar->jabatan ?? '') === $j)>{{ $j }}</option>
-              @endforeach
-            </select>
+            <input type="text" id="jabatan" name="jabatan" maxlength="50" placeholder="Contoh: Guru kelas, Guru pendamping, Kepala sekolah" value="{{ old('jabatan', $editPengajar->jabatan ?? '') }}" required>
             @error('jabatan') <div class="err">{{ $message }}</div> @enderror
           </div>
 

@@ -24,6 +24,7 @@
         <a href="{{ route('admin.program.index') }}" @class(['is-active' => request()->routeIs('admin.program.*', 'admin.pengajar.*')])>Program Sekolah</a>
         <a href="{{ route('admin.kegiatan.index') }}" @class(['is-active' => request()->routeIs('admin.kegiatan.*')])>Galeri Kegiatan</a>
         <a href="{{ route('admin.kontak.index') }}" @class(['is-active' => request()->routeIs('admin.kontak.*')])>Kontak dan Lokasi</a>
+        <a href="{{ route('admin.akun.edit') }}" @class(['is-active' => request()->routeIs('admin.akun.*')])>Akun Saya</a>
       </nav>
 
       <div class="side-spacer"></div>
