@@ -16,18 +16,18 @@
               <h1 class="sh-title">PAUD/TK AS-SYIFA</h1>
               <p class="sh-text"> <strong>"Membentuk Karakter Baik, Menumbuhkan Generasi Berakhlak"</strong>.</p>
               <p class="sh-text"> PAUD/TK AS-SYIFA merupakan Lembaga pendidikan anak usia dini yang mengedepankan pembentukan karakter, pembiasaan perilaku positif, dan pendampingan tumbuh kembang anak.</p>
-              <div class="sh-cta"><a href="#profil" class="sh-btn">Kenali Kami</a><a href="#kontak" class="sh-btn ghost">Lokasi &amp; Kontak</a></div>
+              <div class="sh-cta"><a href="{{ route('profil') }}" class="sh-btn">Kenali Kami</a><a href="{{ route('kontak') }}" class="sh-btn ghost">Lokasi &amp; Kontak</a></div>
             </div>
           </div>
         </article>
 
         <article class="sh-slide" aria-roledescription="slide" aria-label="2 dari 4">
-          <img src="{{ $fotoBeranda['slide2'] }}" draggable="false" loading="lazy">
+          <img src="{{ $fotoBeranda['slide2'] }}" alt="Anak-anak dan guru PAUD/TK AS-SYIFA" draggable="false" loading="lazy">
           <div class="sh-content">
             <div class="sh-copy">
               <h2 class="sh-title">Belajar dengan Pendampingan Penuh Kasih</h2>
               <p class="sh-text">Setiap anak mendapatkan perhatian dan bimbingan dalam proses belajar serta tumbuh kembang sesuai tahap usianya.</p>
-              <div class="sh-cta"><a href="#guru" class="sh-btn">Kenalan dengan guru</a></div>
+              <div class="sh-cta"><a href="{{ route('profil.guru') }}" class="sh-btn">Kenalan dengan guru</a></div>
             </div>
           </div>
         </article>
@@ -38,9 +38,8 @@
             <div class="sh-copy">
               <p class="sh-kicker">Cara belajar kami</p>
               <h2 class="sh-title">Bermain, Belajar, dan Berkembang</h2>
-              <p class="sh-text">Beragam kegiatan pembelajaran yang menyenangkan untuk mendukung kreativitas, kemandirian, dan perkembangan anak sesuai tahap usianya
-                tombol lihat program kami.</p>
-              <div class="sh-cta"><a href="#metode" class="sh-btn">Lihat metode belajar</a></div>
+              <p class="sh-text">Beragam kegiatan pembelajaran yang menyenangkan untuk mendukung kreativitas, kemandirian, dan perkembangan anak sesuai tahap usianya.</p>
+              <div class="sh-cta"><a href="{{ route('program.metode') }}" class="sh-btn">Lihat metode belajar</a></div>
             </div>
           </div>
         </article>
@@ -52,7 +51,7 @@
               <p class="sh-kicker">Sejak 2009</p>
               <h2 class="sh-title">Mengenal AS-SYIFA Lebih Dekat</h2>
               <p class="sh-text">@if (filled($kontak?->alamat)){{ $kontak->alamat }}. @endif Yuk, kunjungi dan kenali lebih dekat.</p>
-              <div class="sh-cta"><a href="#kontak" class="sh-btn">Lihat lokasi</a></div>
+              <div class="sh-cta"><a href="{{ route('kontak') }}" class="sh-btn">Lihat lokasi</a></div>
             </div>
           </div>
         </article>
@@ -70,194 +69,92 @@
     <div class="sh-dots" id="shDots" role="tablist" aria-label="Pilih foto"></div>
   </section>
 
-  <!-- PROFIL -->
-  <section class="section" id="profil">
+  <!-- FAKTA SINGKAT -->
+  <section class="fakta" aria-label="Sekilas AS-SYIFA">
+    <div class="container fakta-grid">
+      @if ($tahunBerdiri)
+        <div class="fakta-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg><p><b>Sejak {{ $tahunBerdiri }}</b>Melayani Kramat Jati</p></div>
+      @endif
+      @if ($kelas->isNotEmpty())
+        <div class="fakta-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.2 3.2 0 0 1 0 6.2M18 14.5c2.2.7 3.5 2.6 3.5 5.5"/></svg><p><b>{{ $kelas->count() }} kelompok kelas</b>Sesuai tahap usia anak</p></div>
+      @endif
+      @if ($metode->isNotEmpty())
+        <div class="fakta-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg><p><b>{{ $metode->count() }} metode belajar</b>Bermain sambil belajar</p></div>
+      @endif
+      @if (filled($kontak?->jam_operasional))
+        <div class="fakta-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><p><b>{{ $kontak->jam_operasional }}</b>Jam operasional</p></div>
+      @endif
+    </div>
+  </section>
+
+  <!-- TENTANG KAMI -->
+  <section class="section">
     <div class="container two-col">
       <div class="reveal">
-        <span class="eyebrow">Profil Sekolah</span>
+        <span class="eyebrow">Tentang Kami</span>
         <h2>Lebih dari 17 tahun menemani tumbuh kembang anak</h2>
-        @foreach (\App\Models\ProfilSekolah::paragraf($profil?->deskripsi) as $paragraf)
+        @foreach (array_slice(\App\Models\ProfilSekolah::paragraf($profil?->deskripsi), 0, 1) as $paragraf)
           <p>{{ $paragraf }}</p>
         @endforeach
+        <div class="aksi">
+          <a href="{{ route('profil') }}" class="btn">Tentang Kami</a>
+          <a href="{{ route('profil.visimisi') }}" class="btn btn-outline">Visi &amp; Misi</a>
+        </div>
       </div>
       <div class="reveal profile-photos">
         <img src="{{ $fotoBeranda['profil1'] }}" alt="Foto PAUD/TK AS-SYIFA" class="p1">
         <img src="{{ $fotoBeranda['profil2'] }}" alt="Kegiatan PAUD/TK AS-SYIFA" class="p2">
       </div>
     </div>
+  </section>
 
-    @if ($profil && (filled($profil->sambutan_kepala_sekolah) || $profil->fotoUrl()))
+  @if (config('sekolah.testimoni'))
+    <!-- TESTIMONI -->
+    @include('partials.gaya-konten')
+    <section class="section">
       <div class="container">
-        <div class="sambutan reveal">
-          @if ($profil->fotoUrl())
-            <img class="sambutan-foto" src="{{ $profil->fotoUrl() }}" alt="Foto {{ $profil->nama_kepala_sekolah }}" loading="lazy">
-          @endif
-          <div class="sambutan-body">
-            <span class="eyebrow">Sambutan Kepala Sekolah</span>
-            @if (filled($profil->sambutan_kepala_sekolah))
-              <div class="sambutan-teks">{!! nl2br(e($profil->sambutan_kepala_sekolah)) !!}</div>
-            @endif
-            <p class="sambutan-nama"><strong>{{ $profil->nama_kepala_sekolah }}</strong><small>Kepala Sekolah</small></p>
-          </div>
+        <div class="judul-baris reveal">
+          <h2>Kata orang tua</h2>
+          <a href="{{ route('profil.testimoni') }}" class="tautan">Semua testimoni &rarr;</a>
+        </div>
+        @include('partials.testimoni', ['testimoni' => array_slice(config('sekolah.testimoni'), 0, 3)])
+      </div>
+    </section>
+  @endif
+
+  @if ($berita->isNotEmpty())
+    <!-- KEGIATAN TERBARU -->
+    <section class="section alt">
+      <div class="container">
+        <div class="judul-baris reveal">
+          <h2>Kegiatan terbaru</h2>
+          <a href="{{ route('galeri') }}" class="tautan">Semua kegiatan &rarr;</a>
+        </div>
+        <div class="news-grid">
+          @foreach ($berita as $item)
+            @include('partials.berita-card', ['item' => $item])
+          @endforeach
         </div>
       </div>
-    @endif
-  </section>
+    </section>
+  @endif
 
-  <!-- KELAS -->
-  <section class="section alt" id="kelas">
-    <div class="container">
-      <div class="head center reveal">
-        <span class="eyebrow">Kelas</span>
-        <h2>Belajar sesuai tahap usia anak</h2>
-      </div>
-      <div class="cards three">
-        @foreach ($kelas as $p)
-          <article class="card {{ ['c-blue', 'c-yellow', 'c-red'][$loop->index % 3] }} reveal">
-            @if ($p->fotoUrl())
-              <img class="card-photo" src="{{ $p->fotoUrl() }}" alt="{{ $p->nama_program }}" loading="lazy">
-            @endif
-            @if (filled($p->usia))
-              <div class="age">{{ $p->usia }}</div>
-            @endif
-            <h3>{{ $p->nama_program }}</h3>
-            @if (filled($p->deskripsi))
-              <p>{!! nl2br(e($p->deskripsi)) !!}</p>
-            @endif
-          </article>
-        @endforeach
-      </div>
-    </div>
-  </section>
-
-  <!-- METODE -->
-  <section class="section" id="metode">
-    <div class="container">
-      <div class="head center reveal">
-        <span class="eyebrow">Metode Pembelajaran</span>
-        <h2>Belajar yang menyenangkan, setiap anak diperhatikan</h2>
-      </div>
-      <div class="cards six">
-        @foreach ($metode as $m)
-          <div class="mini reveal">@if ($m->fotoUrl())<img class="mini-photo" src="{{ $m->fotoUrl() }}" alt="{{ $m->nama_program }}" loading="lazy">@endif<h4>{{ $m->nama_program }}</h4><p>{!! nl2br(e($m->metode_pembelajaran)) !!}</p></div>
-        @endforeach
-      </div>
-    </div>
-  </section>
-
-  <!-- SEJARAH -->
-  <section class="section history" id="sejarah">
-    <div class="container two-col">
-      <div class="reveal">
-        <span class="eyebrow light">Sejarah Singkat</span>
-        <h2>Tumbuh dari kepercayaan masyarakat</h2>
-      </div>
-      <div class="timeline reveal">
-        @foreach (\App\Models\ProfilSekolah::linimasa($profil?->sejarah) as $t)
-          <div class="tl-item">@if ($t['judul'])<b>{{ $t['judul'] }}</b>@endif<p>{{ $t['isi'] }}</p></div>
-        @endforeach
-      </div>
-    </div>
-  </section>
-
-  <!-- VISI MISI -->
-  <section class="section" id="visimisi">
-    <div class="container">
-      <div class="head center reveal">
-        <span class="eyebrow">Visi, Misi &amp; Tujuan</span>
-        <h2>Arah dan komitmen kami</h2>
-      </div>
-      <div class="vision reveal">
-        <h3>Visi</h3>
-        @if (filled($profil?->visi))
-          <p>{{ $profil->visi }}</p>
-        @endif
-      </div>
-      <div class="two-col top">
-        <div class="panel reveal">
-          <h3>Misi</h3>
-          <ol>
-        @foreach (\App\Models\ProfilSekolah::daftar($profil?->misi) as $butir)
-              <li>{{ $butir }}</li>
-        @endforeach
-          </ol>
-        </div>
-        <div class="panel gold reveal">
-          <h3>Tujuan</h3>
-          <ul>
-            @foreach (\App\Models\ProfilSekolah::daftar($profil?->tujuan) as $butir)
-              <li>{{ $butir }}</li>
-            @endforeach
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROFIL GURU -->
-  <section class="section teachers-section" id="guru">
-    <div class="container">
-      <div class="head center reveal">
-        <span class="eyebrow">Keluarga AS-SYIFA</span>
-        <h2>Kenalan dengan guru-guru hebat kami! </h2>
-        <p class="section-intro">Guru yang mendampingi anak belajar, bermain, dan tumbuh dengan penuh perhatian.</p>
-      </div>
-      <div class="teacher-grid">
-        @foreach ($pengajar as $g)
-          @php $warnaAvatar = ['peach', 'blue', 'yellow', 'mint', 'lilac'][$loop->index % 5]; @endphp
-          <article class="teacher-card reveal">
-            <div class="teacher-avatar {{ $warnaAvatar }} {{ $g->fotoUrl() ? 'has-photo' : '' }}">
-              @if ($g->fotoUrl())
-                <img src="{{ $g->fotoUrl() }}" alt="{{ $g->nama_pengajar }}" loading="lazy">
-              @else
-                👩‍🏫
-              @endif
-            </div>
-            <span class="teacher-tag">{{ $g->kelompok }}</span>
-            <h3>{{ $g->nama_pengajar }}</h3>
-            <p>{{ $g->jabatan }}</p>
-          </article>
-        @endforeach
-      </div>
-    </div>
-  </section>
-
-  <!-- KONTAK -->
-  @php
-    $waUrl = $kontak?->waUrl('Halo PAUD/TK As-Syifa, saya ingin bertanya informasi pendaftaran.');
-    $petaUrl = $kontak?->petaEmbedUrl();
-    $telUrl = $kontak?->teleponUrl();
-    $igHandle = $kontak?->instagramHandle();
-  @endphp
-  <section class="section" id="kontak">
-    <div class="container two-col">
-      <div class="reveal">
-        <span class="eyebrow">Kontak &amp; Lokasi</span>
-        <h2>Yuk, kunjungi dan kenali lebih dekat</h2>
-        <ul class="contact">
-          @if (filled($kontak?->alamat))
-            <li><i>📍</i><div><b>Alamat</b>{{ $kontak->alamat }}</div></li>
-          @endif
-          @if (filled($kontak?->jam_operasional))
-            <li><i>🕒</i><div><b>Jam Operasional</b>{{ $kontak->jam_operasional }}</div></li>
-          @endif
-          @if ($telUrl)
-          <li class="contact-action"><i>📞</i><div><b>Telepon</b><a href="{{ $telUrl }}">{{ $kontak->telepon }} · Klik untuk menelepon</a></div></li>
-          @endif
-          @if (filled($kontak?->email))
-          <li class="contact-action email"><span class="brand-logo gmail-logo" role="img" aria-label="Logo Gmail"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3 6.5A2.5 2.5 0 0 1 5.5 4H7v16H5a2 2 0 0 1-2-2z"/><path fill="#34A853" d="M17 4h1.5A2.5 2.5 0 0 1 21 6.5V18a2 2 0 0 1-2 2h-2z"/><path fill="#EA4335" d="M3 6.5V6a2 2 0 0 1 3.2-1.6L12 9l5.8-4.6A2 2 0 0 1 21 6v.5l-9 7z"/><path fill="#C5221F" d="M3 6.5 12 13.5v-4.5L6.2 4.4A2 2 0 0 0 3 6z"/><path fill="#FBBC04" d="M21 6.5 12 13.5v-4.5l5.8-4.6A2 2 0 0 1 21 6z"/></svg></span><div><b>Email</b><a href="mailto:{{ $kontak->email }}?subject=Informasi%20PAUD%2FTK%20As-Syifa">Kirim email ↗</a><small>{{ $kontak->email }}</small></div></li>
-          @endif
-          @if ($igHandle)
-          <li class="contact-action instagram"><span class="brand-logo instagram-logo" role="img" aria-label="Logo Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFDC80"/><stop offset=".45" stop-color="#F77737"/><stop offset=".72" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGradient)"/><rect x="6.5" y="6.5" width="11" height="11" rx="3.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.4" cy="6.8" r="1.1" fill="#fff"/></svg></span><div><b>Instagram</b><a href="https://www.instagram.com/{{ $igHandle }}/" target="_blank" rel="noopener">Buka  ↗</a></div></li>
-          @endif
-        </ul>
-      </div>
-      <div class="map reveal">
-        @if ($petaUrl)
-        <iframe title="Lokasi PAUD/TK AS-SYIFA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="{{ $petaUrl }}"></iframe>
-        @endif
-      </div>
-    </div>
-  </section>
+  @if (config('sekolah.mitra'))
+    <!-- KERJA SAMA: logo berjalan -->
+    @include('partials.mitra', ['mitra' => config('sekolah.mitra')])
+  @endif
 @endsection
+
+@push('scripts')
+  {{-- Tautan lama seperti /#kontak (saat semua isi masih di satu halaman) dialihkan ke halaman barunya --}}
+  <script>
+    (function () {
+      const tujuan = {{ \Illuminate\Support\Js::from([
+        '#profil' => route('profil'), '#sejarah' => route('profil.sejarah'), '#visimisi' => route('profil.visimisi'),
+        '#kelas' => route('program.kelas'), '#metode' => route('program.metode'), '#guru' => route('profil.guru'),
+        '#kontak' => route('kontak'),
+      ]) }}[location.hash];
+      if (tujuan) location.replace(tujuan);
+    })();
+  </script>
+@endpush

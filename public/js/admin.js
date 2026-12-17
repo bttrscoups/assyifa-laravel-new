@@ -108,6 +108,37 @@
     if (modal.classList.contains('open')) document.body.classList.add('modal-open'); // terbuka otomatis (mode ubah / ada error)
   }
 
+  // Popup "Akun Saya" (layar penuh): dibuka dari menu samping; ditutup lewat X, Batal, atau Esc.
+  var akun = document.getElementById('akunModal');
+  if (akun) {
+    var akunForm = akun.querySelector('form');
+    var akunPembuka = null;
+    var bukaAkun = function () {
+      akun.classList.add('open');
+      document.body.classList.add('modal-open');
+      var isian = akun.querySelector('.err') ? akun.querySelector('.err').parentNode.querySelector('input') : akun.querySelector('input[type=text]');
+      if (isian) setTimeout(function () { isian.focus(); }, 50);
+    };
+    var tutupAkun = function () {
+      akun.classList.remove('open');
+      document.body.classList.remove('modal-open');
+      akunForm.reset(); // isian yang batal disimpan (termasuk password) dikosongkan lagi
+      if (akunPembuka) akunPembuka.focus();
+    };
+    document.querySelectorAll('[data-akun-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        akunPembuka = btn;
+        document.getElementById('sidebar').classList.remove('open');
+        bukaAkun();
+      });
+    });
+    akun.querySelectorAll('[data-akun-close]').forEach(function (btn) { btn.addEventListener('click', tutupAkun); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && akun.classList.contains('open')) tutupAkun();
+    });
+    if (akun.classList.contains('open')) bukaAkun(); // terbuka otomatis bila ada isian yang salah
+  }
+
   // menu di layar kecil
   var burger = document.getElementById('burger');
   var sidebar = document.getElementById('sidebar');

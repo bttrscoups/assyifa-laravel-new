@@ -4,13 +4,7 @@
 @section('description', 'Berita dan dokumentasi kegiatan terbaru PAUD/TK AS-SYIFA Kramat Jati.')
 
 @section('content')
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Galeri</span>
-      <h1>Kabar &amp; kegiatan terbaru</h1>
-      <p>Cerita keseruan anak-anak AS-SYIFA belajar, bermain, dan berkegiatan bersama.</p>
-    </div>
-  </section>
+  @include('partials.page-hero', ['judul' => 'Galeri Kegiatan', 'teks' => 'Cerita keseruan anak-anak AS-SYIFA belajar, bermain, dan berkegiatan bersama.', 'latar' => $foto['slide2']])
 
   <section class="section">
     <div class="container">

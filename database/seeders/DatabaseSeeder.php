@@ -9,7 +9,12 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::firstOrNew(['email' => 'admin@assyifa.test']);
+        // Sudah ada admin: jangan dibuat / diubah lagi, supaya password bawaan tidak pernah aktif kembali
+        if (User::where('role', 'admin')->exists()) {
+            return;
+        }
+
+        $admin = User::firstOrNew(['email' => 'paud.assyifa.kramatjati01@gmail.com']);
 
         $admin->forceFill([
             'name' => 'Admin As-Syifa',

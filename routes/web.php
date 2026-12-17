@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AkunController;
+use App\Http\Controllers\Admin\EskulController;
 use App\Http\Controllers\Admin\FasilitasController;
 use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\KontakController;
@@ -13,6 +14,24 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
 Route::get('/', [SiteController::class, 'home'])->name('home');
+
+// Profil
+Route::get('/profil', [SiteController::class, 'profil'])->name('profil');
+Route::get('/profil/sambutan', [SiteController::class, 'sambutan'])->name('profil.sambutan');
+Route::get('/profil/kenapa-as-syifa', [SiteController::class, 'kenapa'])->name('profil.kenapa');
+Route::get('/profil/testimoni', [SiteController::class, 'testimoni'])->name('profil.testimoni');
+Route::get('/profil/sejarah', [SiteController::class, 'sejarah'])->name('profil.sejarah');
+Route::get('/profil/visi-misi', [SiteController::class, 'visiMisi'])->name('profil.visimisi');
+Route::get('/profil/guru', [SiteController::class, 'guru'])->name('profil.guru');
+
+// Program
+Route::redirect('/program', '/program/kelas');
+Route::get('/program/kelas', [SiteController::class, 'kelas'])->name('program.kelas');
+Route::get('/program/metode', [SiteController::class, 'metode'])->name('program.metode');
+Route::get('/program/ekstrakurikuler', [SiteController::class, 'eskul'])->name('program.eskul');
+Route::redirect('/program/guru', '/profil/guru'); // alamat lama
+
+Route::get('/kontak', [SiteController::class, 'kontak'])->name('kontak');
 Route::get('/fasilitas', [SiteController::class, 'fasilitas'])->name('fasilitas');
 Route::get('/galeri', [SiteController::class, 'galeri'])->name('galeri');
 Route::get('/galeri/{kegiatan}', [SiteController::class, 'kegiatan'])->whereNumber('kegiatan')->name('galeri.show');
@@ -47,6 +66,7 @@ Route::middleware(['auth', 'admin', 'admin.sesi'])->prefix('admin')->name('admin
     Route::resource('profil', ProfilController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('fasilitas', FasilitasController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('program', ProgramController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('eskul', EskulController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('pengajar', PengajarController::class)->only(['store', 'update', 'destroy']);
     Route::resource('kegiatan', KegiatanController::class)->only(['index', 'store', 'update', 'destroy']);
 
@@ -54,7 +74,6 @@ Route::middleware(['auth', 'admin', 'admin.sesi'])->prefix('admin')->name('admin
     Route::get('kontak', [KontakController::class, 'index'])->name('kontak.index');
     Route::put('kontak/{id}', [KontakController::class, 'update'])->name('kontak.update');
 
-    // Akun admin: ubah nama, email, dan password
-    Route::get('akun', [AkunController::class, 'edit'])->name('akun.edit');
+    // Akun Saya: form-nya berupa popup layar penuh di layout admin, jadi hanya perlu rute simpan
     Route::put('akun', [AkunController::class, 'update'])->name('akun.update');
 });

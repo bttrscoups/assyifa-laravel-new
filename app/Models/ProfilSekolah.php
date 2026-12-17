@@ -47,6 +47,12 @@ class ProfilSekolah extends AdminModel
             ->first();
     }
 
+    /** Halaman Sambutan Kepala Sekolah hanya dibuka bila teks atau fotonya sudah diisi admin. */
+    public function adaSambutan(): bool
+    {
+        return filled($this->sambutan_kepala_sekolah) || $this->fotoUrl() !== null;
+    }
+
     /** Pecah teks bebas menjadi paragraf (satu baris = satu paragraf). */
     public static function paragraf(?string $teks): array
     {

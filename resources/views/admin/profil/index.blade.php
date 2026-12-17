@@ -139,7 +139,7 @@
             @error('nama_kepala_sekolah') <div class="err">{{ $message }}</div> @enderror
           </div>
           <div class="field">
-            <label for="deskripsi">Deskripsi profil (bagian atas beranda)</label>
+            <label for="deskripsi">Deskripsi profil (halaman Tentang Kami; paragraf pertama juga tampil di beranda)</label>
             <textarea id="deskripsi" name="deskripsi" placeholder="Isi deskripsi profil sekolah">{{ old('deskripsi', $edit->deskripsi ?? '') }}</textarea>
             <div class="hint">Satu baris = satu paragraf.</div>
             @error('deskripsi') <div class="err">{{ $message }}</div> @enderror
@@ -176,8 +176,8 @@
           @include('admin.partials.foto', ['name' => 'foto_kepala_sekolah', 'label' => 'Foto kepala sekolah', 'item' => $edit])
 
           @foreach ([
-            ['judul' => 'Foto Slider Beranda', 'ket' => 'Foto besar yang bergeser di bagian paling atas beranda. Gunakan foto mendatar (landscape), maks. 4 MB.', 'foto' => \App\Models\ProfilSekolah::FOTO_SLIDER, 'kolom' => 4],
-            ['judul' => 'Foto Bagian Profil Sekolah', 'ket' => 'Dua foto di samping teks "Profil Sekolah" pada beranda. Maks. 4 MB.', 'foto' => \App\Models\ProfilSekolah::FOTO_PROFIL, 'kolom' => 2],
+            ['judul' => 'Foto Slider Beranda', 'ket' => 'Foto besar yang bergeser di bagian paling atas beranda, juga dipakai sebagai latar judul halaman lain. Gunakan foto mendatar (landscape), maks. 4 MB.', 'foto' => \App\Models\ProfilSekolah::FOTO_SLIDER, 'kolom' => 4],
+            ['judul' => 'Foto Bagian Profil Sekolah', 'ket' => 'Dua foto di samping teks profil pada beranda dan halaman Tentang Kami. Maks. 4 MB.', 'foto' => \App\Models\ProfilSekolah::FOTO_PROFIL, 'kolom' => 2],
           ] as $grup)
             <div class="field-full foto-beranda">
               <div class="foto-beranda-head">

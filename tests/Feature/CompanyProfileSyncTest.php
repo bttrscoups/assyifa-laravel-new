@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\AdminSesiAktif;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -15,17 +16,22 @@ class CompanyProfileSyncTest extends TestCase
 
     private function admin(): User
     {
+        // Sesi admin dianggap baru saja aktif, sama seperti setelah login (lihat middleware AdminSesiAktif)
+        $this->withSession([AdminSesiAktif::KUNCI => now()->timestamp]);
+
         return User::factory()->create(['role' => 'admin']);
     }
 
     public function test_beranda_tetap_tampil_saat_data_admin_masih_kosong(): void
     {
         // Data lama dipindahkan ke database oleh migrasi, jadi langsung tampil dan bisa diubah admin.
-        $this->get('/')->assertOk()->assertSee('Lebih dari 17 tahun')->assertSee('Teenager')->assertSee('Pembelajaran Tematik');
+        $this->get('/')->assertOk()->assertSee('Lebih dari 17 tahun');
+        $this->get('/program/kelas')->assertOk()->assertSee('Teenager');
+        $this->get('/program/metode')->assertOk()->assertSee('Pembelajaran Tematik');
         $this->get('/fasilitas')->assertOk()->assertSee('Perosotan di halaman depan')->assertSee('assets/foto-2.jpg', false);
     }
 
-    public function test_profil_sekolah_dari_admin_tampil_di_beranda(): void
+    public function test_profil_sekolah_dari_admin_tampil_di_halaman_profil(): void
     {
         Storage::fake('public');
 
@@ -40,22 +46,26 @@ class CompanyProfileSyncTest extends TestCase
             'foto_kepala_sekolah' => UploadedFile::fake()->image('kepsek.jpg'),
         ])->assertRedirect();
 
-        $this->get('/')->assertOk()
+        $this->get('/')->assertOk()->assertSee('Deskripsi profil baru dari admin.')->assertSee('Sambutan Kepala Sekolah');
+        $this->get('/profil')->assertOk()->assertSee('Deskripsi profil baru dari admin.');
+        $this->get('/profil/sambutan')->assertOk()
             ->assertSee('Ibu Siti Aminah')
             ->assertSee('Selamat datang di sekolah kami.')
+            ->assertSee('storage/profil/', false);
+        $this->get('/profil/sejarah')->assertOk()
             ->assertSee('Berdiri tahun 2009.')
-            ->assertSee('Tumbuh bersama masyarakat.')
-            ->assertSee('Deskripsi profil baru dari admin.')
+            ->assertSee('Tumbuh bersama masyarakat.');
+        $this->get('/profil/visi-misi')->assertOk()
             ->assertSee('Tujuan baru dua')
             ->assertSee('Visi uji dari admin')
             ->assertSee('<li>Misi pertama uji</li>', false)   // penomoran "1." dibuang, tidak dobel
-            ->assertSee('<li>Misi kedua uji</li>', false)
-            ->assertSee('storage/profil/', false);
+            ->assertSee('<li>Misi kedua uji</li>', false);
     }
 
     public function test_admin_mengubah_data_lama_profil_menjadi_data_baru(): void
     {
-        $this->get('/')->assertSee('Menjadi lembaga PAUD yang dipercaya')->assertSee('PAUD AS - SYIFA berdiri sebagai kelanjutan');
+        $this->get('/profil/visi-misi')->assertSee('Menjadi lembaga PAUD yang dipercaya');
+        $this->get('/profil/sejarah')->assertSee('PAUD AS - SYIFA berdiri sebagai kelanjutan');
 
         $this->actingAs($this->admin())->put('/admin/profil/1', [
             'nama_kepala_sekolah' => 'Baru',
@@ -64,11 +74,13 @@ class CompanyProfileSyncTest extends TestCase
             'misi' => 'Misi tunggal baru',
         ])->assertRedirect();
 
-        $this->get('/')->assertOk()
-            ->assertSee('Visi baru sekali')->assertSee('Misi tunggal baru')
+        $this->get('/profil/sejarah')->assertOk()
             ->assertSee('<b>2024</b>', false)->assertSee('Gedung baru dibuka')->assertSee('Tumbuh lagi')
+            ->assertDontSee('PAUD AS - SYIFA berdiri sebagai kelanjutan');
+        $this->get('/')->assertSee('Sejak 2024');
+        $this->get('/profil/visi-misi')->assertOk()
+            ->assertSee('Visi baru sekali')->assertSee('Misi tunggal baru')
             ->assertDontSee('Menjadi lembaga PAUD yang dipercaya')
-            ->assertDontSee('PAUD AS - SYIFA berdiri sebagai kelanjutan')
             ->assertDontSee('Menyelenggarakan pembelajaran bermain sambil belajar');
     }
 
@@ -85,12 +97,13 @@ class CompanyProfileSyncTest extends TestCase
             'nama_program' => 'Kelas Pelangi', 'deskripsi' => 'Untuk usia 4 tahun',
         ]);
 
-        $this->get('/')->assertOk()
+        $this->get('/program/metode')->assertOk()
+            ->assertSee('Belajar Alam')->assertSee('Belajar langsung di kebun')
+            ->assertDontSee('Pembelajaran Tematik');
+        $this->get('/program/kelas')->assertOk()
             ->assertSee('Kelas Tunas')->assertSee('3 – 4 th')->assertSee('Deskripsi kelas baru')
             ->assertSee('Kelas Pelangi')->assertSee('Untuk usia 4 tahun')
-            ->assertSee('Belajar Alam')->assertSee('Belajar langsung di kebun')
             ->assertDontSee('Teenager')
-            ->assertDontSee('Pembelajaran Tematik')
             ->assertSee('Pre Kindy');   // yang tidak diubah tetap
     }
 
@@ -100,12 +113,12 @@ class CompanyProfileSyncTest extends TestCase
         $this->actingAs($admin)->put('/admin/pengajar/1', ['kelompok' => 'Kindy', 'nama_pengajar' => 'Bu Sari', 'jabatan' => 'Guru kelas']);
         $this->actingAs($admin)->post('/admin/pengajar', ['kelompok' => 'Kindy', 'nama_pengajar' => 'Bu Rina Wijaya', 'jabatan' => 'Guru pendamping']);
 
-        $this->get('/')->assertOk()->assertSee('Bu Sari')->assertSee('Bu Rina Wijaya')->assertDontSee('Guru Kelas 1')->assertSee('Guru Kelas 2');
+        $this->get('/profil/guru')->assertOk()->assertSee('Bu Sari')->assertSee('Bu Rina Wijaya')->assertDontSee('Guru Kelas 1')->assertSee('Guru Kelas 2');
     }
 
     public function test_kontak_lama_diganti_data_baru_dan_tombol_whatsapp(): void
     {
-        $this->get('/')->assertSee('Jl. Raya Bogor KM 20 No 38')->assertSee('paud.assyifa.kramatjati@gmail.com')->assertSee('tel:+622122043259', false);
+        $this->get('/kontak')->assertSee('Jl. Raya Bogor KM 20 No 38')->assertSee('paud.assyifa.kramatjati@gmail.com')->assertSee('tel:+622122043259', false);
 
         $this->actingAs($this->admin())->put('/admin/kontak/1', [
             'jam_operasional' => 'Senin-Jumat 07.30-11.00',
@@ -117,7 +130,7 @@ class CompanyProfileSyncTest extends TestCase
             'tautan_peta' => 'https://maps.google.com/maps?q=Contoh',
         ])->assertRedirect();
 
-        $this->get('/')->assertOk()
+        $this->get('/kontak')->assertOk()
             ->assertSee('Jl. Contoh Baru No 1')
             ->assertSee('Senin-Jumat 07.30-11.00')
             ->assertSee('tel:+62215551234', false)
@@ -137,8 +150,8 @@ class CompanyProfileSyncTest extends TestCase
     public function test_tombol_melayang_tetap_tampil_walau_nomor_whatsapp_belum_diisi(): void
     {
         $this->get('/')->assertOk()
-            ->assertSee('fab-wa', false)      // tombol tetap ada, mengarah ke bagian Kontak
-            ->assertSee('#kontak', false)
+            ->assertSee('fab-wa', false)      // tombol tetap ada, mengarah ke halaman Kontak
+            ->assertSee(route('kontak'), false)
             ->assertDontSee('wa.me');
     }
 
@@ -193,5 +206,27 @@ class CompanyProfileSyncTest extends TestCase
         $this->get('/storage/fasilitas/tes.jpg')->assertOk();
         $this->get('/storage/tidak-ada.jpg')->assertNotFound();
         $this->get('/storage/../.env')->assertNotFound();
+    }
+
+    public function test_setiap_menu_punya_halaman_sendiri(): void
+    {
+        $halaman = [
+            '/profil' => 'Tentang Kami', '/profil/sejarah' => 'Sejarah', '/profil/visi-misi' => 'Visi &amp; Misi',
+            '/program/kelas' => 'Kelas', '/program/metode' => 'Metode Pembelajaran', '/profil/guru' => 'Guru',
+            '/fasilitas' => 'Fasilitas', '/galeri' => 'Galeri Kegiatan', '/kontak' => 'Kontak Kami',
+        ];
+
+        foreach ($halaman as $url => $judul) {
+            $this->get($url)->assertOk()->assertSee("<h1>{$judul}</h1>", false);
+        }
+
+        $this->get('/program')->assertRedirect('/program/kelas');
+        $this->get('/program/guru')->assertRedirect('/profil/guru');
+    }
+
+    public function test_halaman_sambutan_disembunyikan_selama_belum_diisi(): void
+    {
+        $this->get('/profil')->assertDontSee('Sambutan Kepala Sekolah');
+        $this->get('/profil/sambutan')->assertRedirect('/profil');
     }
 }

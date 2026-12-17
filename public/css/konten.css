@@ -1,0 +1,54 @@
+/* Halaman Kenapa As-Syifa, Ekstrakurikuler, dan Testimoni */
+.konten-judul{max-width:1000px;margin:0 auto clamp(28px,3.4vw,52px);text-align:center}
+.konten-judul h2{margin-bottom:14px!important;font-size:clamp(1.8rem,4.2vw,3.2rem)}
+.konten-judul p{margin:0;font-size:1.12rem}
+
+/* Kenapa As-Syifa */
+.kenapa{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:stretch}
+.kenapa-foto{min-height:100%}
+.kenapa-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;border:8px solid #fff;border-radius:300px 300px 36px 36px;box-shadow:0 12px 32px rgba(104,24,42,.14)}
+.kenapa h2{font-size:clamp(1.8rem,3.8vw,3rem);margin-bottom:clamp(14px,2vw,26px)}
+.kenapa-daftar{list-style:none}
+.kenapa-daftar li{display:flex;gap:20px;align-items:flex-start;padding:18px 0}
+.kenapa-daftar li+li{border-top:1px solid #f1dfcd}
+.kenapa-ikon{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:20px;background:#cfeaf9}
+.kenapa-daftar li:nth-child(4n+2) .kenapa-ikon{background:#ffe19a}
+.kenapa-daftar li:nth-child(4n+3) .kenapa-ikon{background:#c9ecd8}
+.kenapa-daftar li:nth-child(4n+4) .kenapa-ikon{background:#f8d0d6}
+.kenapa-ikon svg{width:34px;height:34px;fill:none;stroke:var(--maroon-d);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kenapa-daftar h3{font-size:1.35rem;margin-bottom:4px}
+.kenapa-daftar p{margin:0;font-size:1rem;line-height:1.65}
+
+/* Ekstrakurikuler */
+.eskul-grid{--kolom:3;--jarak:clamp(16px,2vw,30px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--jarak)}
+.eskul-kartu{--warna:#cfeaf9;flex:0 0 calc((100% - (var(--kolom) - 1) * var(--jarak)) / var(--kolom));min-width:0;padding:clamp(14px,1.5vw,24px);padding-bottom:30px;border-radius:36px;background:var(--warna);text-align:center}
+.eskul-kartu:nth-child(4n+2){--warna:#ffe19a}
+.eskul-kartu:nth-child(4n+3){--warna:#c9ecd8}
+.eskul-kartu:nth-child(4n+4){--warna:#f8d0d6}
+.eskul-gambar{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;margin-bottom:22px;border-radius:24px;background:rgba(255,255,255,.62)}
+.eskul-gambar img{width:100%;height:100%;object-fit:cover}
+.eskul-gambar svg{width:46%;max-width:170px;fill:none;stroke:var(--maroon);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eskul-kartu h3{font-size:1.7rem;margin-bottom:6px}
+.eskul-kartu p{margin:0 auto;max-width:34ch;color:#4d3a44;font-size:1rem;line-height:1.6}
+.eskul-kartu small{display:inline-block;margin-top:14px;padding:5px 16px;border-radius:999px;background:#fff;color:var(--maroon-d);font-weight:600;font-size:.9rem}
+
+/* Testimoni */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2vw,28px)}
+.testi{display:flex;flex-direction:column;margin:0;padding:30px;border-radius:30px 30px 30px 8px;background:#fff;box-shadow:0 10px 30px rgba(104,24,42,.1)}
+.testi::before{content:"\201C";height:44px;font:700 5rem/1 'Fredoka',sans-serif;color:var(--gold)}
+.testi blockquote{flex:1;margin:0 0 20px;font-size:1.08rem;line-height:1.75;color:var(--ink);overflow-wrap:anywhere}
+.testi figcaption{font-size:.92rem;color:var(--muted)}
+.testi b{display:block;font-family:'Fredoka',sans-serif;font-size:1.2rem;color:var(--maroon-d)}
+
+@media(max-width:800px){
+  .kenapa{grid-template-columns:1fr}
+  .kenapa-foto img{height:auto;aspect-ratio:5/4;border-radius:50% 50% 28px 28px / 40% 40% 28px 28px;border-width:6px}
+  .eskul-grid{--kolom:1}
+  .eskul-gambar{aspect-ratio:2/1}
+  .eskul-gambar svg{width:30%}
+  .kenapa-ikon{width:50px;height:50px;border-radius:16px}
+  .kenapa-ikon svg{width:28px;height:28px}
+  .kenapa-daftar li{gap:14px;padding:14px 0}
+  .kenapa-daftar h3{font-size:1.15rem}
+  .kenapa-daftar p,.konten-judul p{font-size:.95rem}
+}

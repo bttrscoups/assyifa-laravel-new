@@ -4,13 +4,7 @@
 @section('description', 'Foto-foto fasilitas PAUD/TK AS-SYIFA Kramat Jati: area bermain, perosotan, ayunan, dan lingkungan sekolah.')
 
 @section('content')
-  <section class="page-hero">
-    <div class="container">
-      <span class="eyebrow">Fasilitas</span>
-      <h1>Tempat bermain dan belajar yang nyaman</h1>
-      <p>Sekilas lingkungan PAUD/TK AS-SYIFA. Klik foto untuk melihatnya lebih besar.</p>
-    </div>
-  </section>
+  @include('partials.page-hero', ['judul' => 'Fasilitas', 'teks' => 'Lingkungan bermain dan belajar PAUD/TK AS-SYIFA. Klik foto untuk memperbesar.', 'latar' => $foto['slide3']])
 
   <section class="section">
     <div class="container">
@@ -29,11 +23,6 @@
             </figure>
           @endif
         @endforeach
-      </div>
-
-      <div class="page-cta">
-        <p>Ingin melihat langsung? Kunjungi kami di Kramat Jati.</p>
-        <a href="{{ route('home') }}#kontak" class="btn">Lokasi &amp; Kontak</a>
       </div>
     </div>
   </section>

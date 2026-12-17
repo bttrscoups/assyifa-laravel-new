@@ -22,9 +22,10 @@
         <a href="{{ route('admin.profil.index') }}" @class(['is-active' => request()->routeIs('admin.profil.*')])>Profil Sekolah</a>
         <a href="{{ route('admin.fasilitas.index') }}" @class(['is-active' => request()->routeIs('admin.fasilitas.*')])>Fasilitas</a>
         <a href="{{ route('admin.program.index') }}" @class(['is-active' => request()->routeIs('admin.program.*', 'admin.pengajar.*')])>Program Sekolah</a>
+        <a href="{{ route('admin.eskul.index') }}" @class(['is-active' => request()->routeIs('admin.eskul.*')])>Ekstrakurikuler</a>
         <a href="{{ route('admin.kegiatan.index') }}" @class(['is-active' => request()->routeIs('admin.kegiatan.*')])>Galeri Kegiatan</a>
         <a href="{{ route('admin.kontak.index') }}" @class(['is-active' => request()->routeIs('admin.kontak.*')])>Kontak dan Lokasi</a>
-        <a href="{{ route('admin.akun.edit') }}" @class(['is-active' => request()->routeIs('admin.akun.*')])>Akun Saya</a>
+        <button type="button" data-akun-open aria-haspopup="dialog" aria-controls="akunModal">Akun Saya</button>
       </nav>
 
       <div class="side-spacer"></div>
@@ -58,6 +59,9 @@
       </main>
     </div>
   </div>
+  {{-- Use case: Mengelola Akun Admin (popup layar penuh, bisa dibuka dari semua halaman admin) --}}
+  @include('admin.partials.akun')
+
   <script src="{{ asset('js/admin.js') }}?v={{ @filemtime(public_path('js/admin.js')) }}"></script>
 </body>
 </html>
