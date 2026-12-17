@@ -1168,6 +1168,14 @@ a.pager-btn:hover{background:var(--maroon);color:#fff}
   body .footer-bawah small{padding-inline:46px;text-wrap:balance}   /* tidak tertutup tombol melayang */
 }
 
+/* Beranda di HP: foto tepat di bawah label "Tentang Kami", lalu judul, teks, dan tombol */
+@media(max-width:600px){
+  body .two-col:has(>.profile-photos):has(.aksi){gap:0}
+  body .two-col:has(>.profile-photos):has(.aksi)>.reveal:not(.profile-photos){display:contents}
+  body .two-col:has(.aksi)>.reveal>.eyebrow{order:-2;justify-self:start;margin-bottom:14px}
+  body .two-col:has(.aksi)>.profile-photos{order:-1;margin-bottom:26px}
+}
+
 /* HP sangat kecil: panah slider disembunyikan supaya tidak menimpa judul (geser & titik tetap berfungsi) */
 @media(max-width:350px){body .sh-arrow{display:none}}
 
